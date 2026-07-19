@@ -1,6 +1,421 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
-body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  @apply bg-slate-50 text-slate-900;
+/* ============================================
+   GOVERNMENT PORTAL — DESIGN SYSTEM
+   ============================================ */
+
+:root {
+  --gov-blue: #0B3D91;
+  --gov-blue-light: #1A73E8;
+  --gov-navy: #0F172A;
+  --gov-green: #16A34A;
+  --gov-green-light: #34A853;
+  --gov-orange: #EA580C;
+  --gov-red: #DC2626;
+  --gov-yellow: #FBBC05;
+  --gov-bg: #F8FAFC;
+  --gov-white: #FFFFFF;
+  --gov-border: #E2E8F0;
+  --gov-border-light: #DADCE0;
+  --gov-text: #202124;
+  --gov-text-muted: #5F6368;
+  --gov-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --gov-shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);
+  --gov-shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.07), 0 4px 6px -2px rgba(0,0,0,0.04);
+  --gov-radius: 12px;
+  --gov-radius-lg: 16px;
+  --gov-radius-xl: 24px;
 }
+
+/* ============================================
+   BASE RESET & TYPOGRAPHY
+   ============================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gov-text);
+  background: linear-gradient(180deg, #f8fbff 0%, #f5f7fb 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+}
+
+.page-shell {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fbff 0%, #f5f7fb 100%);
+}
+
+.soft-card {
+  background: var(--gov-white);
+  border: 1px solid var(--gov-border);
+  border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ============================================
+   GOV STRIPE DECORATION
+   ============================================ */
+
+.gov-stripe {
+  height: 4px;
+  background: linear-gradient(90deg, #0B3D91 0%, #1A73E8 25%, #34A853 50%, #FBBC05 75%, #EA4335 100%);
+}
+
+/* ============================================
+   CARD STYLES
+   ============================================ */
+
+.card {
+  background: var(--gov-white);
+  border: 1px solid var(--gov-border);
+  border-radius: var(--gov-radius-lg);
+  box-shadow: var(--gov-shadow);
+}
+
+.card-hover {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card-hover:hover {
+  box-shadow: var(--gov-shadow-md);
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   FORM ELEMENTS
+   ============================================ */
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+}
+
+/* ============================================
+   SCROLLBAR STYLES
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F3F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #BDC1C6;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9AA0A6;
+}
+
+/* ============================================
+   ANIMATION KEYFRAMES
+   ============================================ */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ============================================
+   SKELETON LOADING
+   ============================================ */
+
+.skeleton {
+  background: linear-gradient(90deg, #F1F3F4 25%, #E8EAED 50%, #F1F3F4 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* ============================================
+   STATUS BADGE COLORS
+   ============================================ */
+
+.badge-pending {
+  background: #FEF7E0;
+  color: #B06000;
+  border: 1px solid #FBBC05;
+}
+
+.badge-approved {
+  background: #E6F4EA;
+  color: #137333;
+  border: 1px solid #34A853;
+}
+
+.badge-rejected {
+  background: #FCE8E6;
+  color: #C5221F;
+  border: 1px solid #EA4335;
+}
+
+.badge-review {
+  background: #E8F0FE;
+  color: #1557B0;
+  border: 1px solid #4285F4;
+}
+
+.badge-payment {
+  background: #F3E8FF;
+  color: #6B21A8;
+  border: 1px solid #9333EA;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+.hero-gradient {
+  background: linear-gradient(135deg, #0B3D91 0%, #1A73E8 50%, #0F172A 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-gradient::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ============================================
+   STEP INDICATOR
+   ============================================ */
+
+.step-line {
+  position: absolute;
+  top: 20px;
+  left: calc(50% + 20px);
+  right: calc(-50% + 20px);
+  height: 2px;
+  background: #E2E8F0;
+  z-index: 0;
+}
+
+.step-line.completed {
+  background: #34A853;
+}
+
+/* ============================================
+   TIMELINE TRACKER
+   ============================================ */
+
+.timeline-connector {
+  width: 2px;
+  height: 40px;
+  background: linear-gradient(to bottom, #34A853, #E2E8F0);
+  margin: 0 auto;
+}
+
+.timeline-connector.pending {
+  background: #E2E8F0;
+}
+
+/* ============================================
+   TABLE STYLES
+   ============================================ */
+
+.gov-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.gov-table th {
+  background: #F8FAFC;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #5F6368;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.gov-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #F1F3F4;
+  font-size: 13px;
+  color: #202124;
+}
+
+.gov-table tr:hover td {
+  background: #F8F9FA;
+}
+
+/* ============================================
+   SIDEBAR ADMIN
+   ============================================ */
+
+.admin-sidebar {
+  background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+}
+
+/* ============================================
+   HOVER EFFECTS
+   ============================================ */
+
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS HELPERS
+   ============================================ */
+
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) {
+  .show-mobile-only {
+    display: none;
+  }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-content-wrapper {
+    margin-left: 0 !important;
+  }
+}
+
+aside.collapsed .sidebar-title-container,
+aside.collapsed .menu-group-label,
+aside.collapsed .sidebar-menu-text,
+aside.collapsed .sidebar-menu-chevron,
+aside.collapsed .sidebar-profile-box,
+aside.collapsed .sidebar-logout-text {
+  display: none !important;
+}
+
+/* ============================================
+   AESTHETIC ADDITIONS & ALIGNMENT
+   ============================================ */
+
+.login-left-panel, .officer-left-panel {
+  display: none !important;
+}
+
+@media (min-width: 900px) {
+  .login-left-panel, .officer-left-panel {
+    display: flex !important;
+  }
+}
+
+.shadow-premium {
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.shadow-premium-lg {
+  box-shadow: 0 20px 40px -15px rgba(11, 61, 145, 0.15), 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.transition-premium {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom interactive input field styles */
+.input-premium {
+  width: 100%;
+  padding: 13px 14px 13px 40px;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #0F172A;
+  outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
+  background: #FAFBFC;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.input-premium:focus {
+  border-color: #1A73E8;
+  box-shadow: 0 0 0 3px rgba(26,115,232,0.12);
+  background: white;
+}
+

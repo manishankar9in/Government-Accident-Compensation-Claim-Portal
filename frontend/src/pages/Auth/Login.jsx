@@ -88,6 +88,12 @@ export default function Login() {
         <p className="mt-4 text-center text-sm text-slate-600">
           Don't have an account? <Link to="/register" className="text-blue-600 hover:underline">Register</Link>
         </p>
+
+        <div className="mt-4 pt-4 border-t border-slate-200">
+          <Link to="/" className="w-full flex items-center justify-center gap-2 bg-slate-100 border border-slate-300 text-slate-700 font-bold py-2 px-4 rounded-lg hover:bg-slate-200 transition shadow-sm">
+            Back to Home
+          </Link>
+        </div>
       </div>
     </div>
   );

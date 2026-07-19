@@ -1,34 +1,32 @@
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
-const cloudinary = require('cloudinary').v2;
 const fs = require('fs');
+const path = require('path');
 
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET
-});
+// Ensure destination upload directory exists locally
+const uploadDir = path.join(__dirname, '../uploads');
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
 
-// Configure multer storage (temporary local storage before upload)
+// Local multer storage
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    if (!fs.existsSync('/tmp/uploads')) {
-      fs.mkdirSync('/tmp/uploads', { recursive: true });
-    }
-    cb(null, '/tmp/uploads');
+    cb(null, uploadDir);
   },
   filename: function (req, file, cb) {
-    cb(null, Date.now() + '-' + file.originalname);
+    const ext = path.extname(file.originalname);
+    cb(null, 'poster-' + Date.now() + ext);
   }
 });
 
-// Accept images and pdfs
+// Poster uploader image filter
 const fileFilter = (req, file, cb) => {
-  if (file.mimetype === 'application/pdf' || file.mimetype.startsWith('image/')) {
+  if (file.mimetype.startsWith('image/')) {
     cb(null, true);
   } else {
-    cb(new Error('Invalid file type! Only PDFs and Images are allowed.'), false);
+    cb(new Error('Invalid file type! Only images are allowed for scheme posters.'), false);
   }
 };
 
@@ -39,22 +37,23 @@ const upload = multer({
 });
 
 // POST /api/upload
-router.post('/', upload.single('file'), async (req, res) => {
+// Saves the file locally on localhost inside the /uploads/ folder
+router.post('/', upload.single('file'), (req, res) => {
   try {
-    if (!req.file) return res.status(400).json({ success: false, message: 'No file explicitly uploaded' });
+    if (!req.file) return res.status(400).json({ success: false, message: 'No file uploaded' });
     
-    // Upload to Cloudinary
-    const result = await cloudinary.uploader.upload(req.file.path, {
-      folder: 'accident-claims'
+    // Construct the localhost URL dynamically based on current server host
+    const host = req.get('host') || 'localhost:5000';
+    const protocol = req.protocol || 'http';
+    const fileUrl = `${protocol}://${host}/uploads/${req.file.filename}`;
+    
+    res.status(200).json({
+      success: true,
+      url: fileUrl
     });
-    
-    // Cleanup temp file
-    fs.unlinkSync(req.file.path);
-    
-    res.status(200).json({ success: true, url: result.secure_url });
   } catch (err) {
-    console.error('Cloudinary upload error', err);
-    res.status(500).json({ success: false, message: 'File upload failed' });
+    console.error('Local poster upload error:', err);
+    res.status(500).json({ success: false, message: 'Local image upload failed: ' + err.message });
   }
 });
 

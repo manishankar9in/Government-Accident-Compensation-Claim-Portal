@@ -25,7 +25,7 @@ export default function AppLayout() {
             <div className="flex items-center">
               <Link to="/" className="flex items-center gap-2">
                 <ShieldAlert className="h-8 w-8 text-blue-600" />
-                <span className="text-xl font-bold text-slate-800">GovRelief Portal</span>
+                <span className="text-xl font-bold text-slate-800">GovRelief</span>
               </Link>
             </div>
             <div className="flex items-center gap-4">

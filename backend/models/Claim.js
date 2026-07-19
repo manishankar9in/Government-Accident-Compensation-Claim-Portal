@@ -1,7 +1,11 @@
 const mongoose = require("mongoose");
 
 const claimSchema = new mongoose.Schema({
-  userId: String,
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  firebaseUid: String,
+  schemeId: { type: mongoose.Schema.Types.ObjectId, ref: 'Scheme' },
+  authorizedAmount: Number,
+  email: String,
   // Claimant Details
   claimantName: String,
   phone: String,
@@ -25,16 +29,31 @@ const claimSchema = new mongoose.Schema({
   accountNumber: String,
   ifscCode: String,
   nomineeName: String,
-  // File Uploads (URLs from Cloudinary)
+  // File Uploads (Encrypted local storage with secure stream endpoints)
   deathCertificateUrl: String,
+  deathCertificateMimeType: String,
   firCopyUrl: String,
+  firCopyMimeType: String,
   accidentImageUrl: String,
+  accidentImageMimeType: String,
   vehicleImageUrl: String,
+  vehicleImageMimeType: String,
   aadhaarProofUrl: String,
+  aadhaarProofMimeType: String,
   
   status: {
     type: String,
-    enum: ["Pending", "Under Review", "Approved", "Rejected", "Payment Sent"],
+    enum: [
+      "Pending", 
+      "Under Review", 
+      "Under Verification", 
+      "Approved", 
+      "Approved – Our officer will contact you soon", 
+      "Rejected", 
+      "Rejected – Please contact support", 
+      "Payment Sent",
+      "Closed"
+    ],
     default: "Pending"
   },
   adminRemarks: String,
