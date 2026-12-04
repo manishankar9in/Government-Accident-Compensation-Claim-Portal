@@ -311,7 +311,7 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const loginAdmin = async ({ email, password, state }) => {
+  const loginAdmin = async ({ email, password }) => {
     setLoading(true);
     sessionStorage.setItem('isLoggingInAsAdmin', 'true');
 
@@ -326,8 +326,7 @@ export const AuthProvider = ({ children }) => {
       try {
         const adminLoginRes = await authService.adminLogin({
           email,
-          token: mockToken,
-          state: state || "Andhra Pradesh"
+          token: mockToken
         });
 
         localStorage.setItem('adminToken', adminLoginRes.token || "mock-admin-jwt-token");
@@ -348,7 +347,7 @@ export const AuthProvider = ({ children }) => {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const idToken = await userCredential.user.getIdToken();
       
-      const adminLoginRes = await authService.adminLogin({ email, token: idToken, state });
+      const adminLoginRes = await authService.adminLogin({ email, token: idToken });
       
       const dbUser = adminLoginRes.user;
       if (dbUser && dbUser.role !== 'admin' && dbUser.role !== 'officer') {

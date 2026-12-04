@@ -72,7 +72,7 @@ const CitizenRegister = () => {
   const currentDistricts = getDistrictsForState(formData.state);
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 24px', fontFamily: "'Inter', sans-serif", background: 'linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%)' }}>
+    <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px 24px', fontFamily: "'Inter', sans-serif" }}>
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}

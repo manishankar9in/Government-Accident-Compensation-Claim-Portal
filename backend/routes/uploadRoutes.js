@@ -42,10 +42,7 @@ router.post('/', upload.single('file'), (req, res) => {
   try {
     if (!req.file) return res.status(400).json({ success: false, message: 'No file uploaded' });
     
-    // Construct the localhost URL dynamically based on current server host
-    const host = req.get('host') || 'localhost:5000';
-    const protocol = req.protocol || 'http';
-    const fileUrl = `${protocol}://${host}/uploads/${req.file.filename}`;
+    const fileUrl = `/uploads/${req.file.filename}`;
     
     res.status(200).json({
       success: true,

@@ -10,6 +10,7 @@ import DataTable from '../../components/common/DataTable';
 import Modal from '../../components/common/Modal';
 import useAuth from '../../hooks/useAuth';
 import api from '../../services/api';
+import { getSchemePosterUrl } from '../../utils/schemeMedia';
 
 const INDIAN_STATES = [
   'Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh',
@@ -203,11 +204,11 @@ const AdminSchemes = () => {
       accessor: 'schemeName',
       cell: (row) => (
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          {(row.posterUrl || row.imageUrl) ? (
+          {getSchemePosterUrl(row) ? (
             <img
-              src={row.posterUrl || row.imageUrl}
+              src={getSchemePosterUrl(row)}
               alt=""
-              style={{ width: '40px', height: '40px', borderRadius: '8px', objectFit: 'cover', flexShrink: 0, border: '1px solid #E2E8F0' }}
+              style={{ width: '48px', height: '48px', borderRadius: '8px', objectFit: 'cover', flexShrink: 0, border: '1px solid #E2E8F0', boxShadow: '0 2px 6px rgba(0,0,0,0.08)' }}
               onError={e => { e.target.style.display = 'none'; }}
             />
           ) : (
@@ -469,12 +470,12 @@ const AdminSchemes = () => {
             {formData.imageUrl && (
               <div style={{ marginTop: '8px', display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <img
-                  src={formData.imageUrl}
+                  src={getSchemePosterUrl({ posterUrl: formData.imageUrl, imageUrl: formData.imageUrl })}
                   alt="Preview"
-                  style={{ height: '56px', borderRadius: '8px', border: '1px solid #E2E8F0', objectFit: 'cover' }}
+                  style={{ height: '80px', width: '120px', borderRadius: '8px', border: '1px solid #E2E8F0', objectFit: 'cover', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
                   onError={e => { e.target.style.display = 'none'; }}
                 />
-                <span style={{ fontSize: '11px', color: '#6B7280' }}>Image preview active (resolved locally/remotely)</span>
+                <span style={{ fontSize: '11px', color: '#6B7280' }}>Poster preview — visible to citizens on Schemes page</span>
               </div>
             )}
           </div>

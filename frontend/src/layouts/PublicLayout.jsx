@@ -28,6 +28,8 @@ const PublicLayout = ({ children }) => {
 
   const navLinks = [
     { label: 'Home', path: '/' },
+    { label: 'About Scheme', path: '/about' },
+    { label: 'Schemes', path: '/schemes' },
     { label: 'Submit Claim', path: '/citizen/submit-claim' },
     { label: 'Contact Support', path: '/contact' },
   ];
@@ -47,15 +49,20 @@ const PublicLayout = ({ children }) => {
 
   if (isAuthPage) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', fontFamily: "'Inter', sans-serif", backgroundColor: '#F8FAFC' }}>
-        {/* Top Government Stripe */}
-        <div style={{ display: 'flex', height: '4px', zIndex: 1000 }}>
-          <div style={{ flex: 1, background: '#0B3D91' }} />
-          <div style={{ flex: 1, background: '#1A73E8' }} />
-          <div style={{ flex: 1, background: '#16A34A' }} />
-          <div style={{ flex: 1, background: '#FBBC05' }} />
-          <div style={{ flex: 1, background: '#EA4335' }} />
-        </div>
+      <div className="auth-shell" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', fontFamily: "'Inter', sans-serif", background: 'linear-gradient(160deg, #F0F4FF 0%, #F8FAFC 50%, #FFFFFF 100%)' }}>
+        <div className="gov-stripe" />
+        <header style={{ padding: '14px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
+          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
+            <div style={{ width: '36px', height: '36px', background: 'linear-gradient(135deg, #0B3D91, #1A73E8)', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(11,61,145,0.25)' }}>
+              <ShieldCheck size={18} color="white" />
+            </div>
+            <div>
+              <div style={{ fontSize: '15px', fontWeight: '800', color: '#0B3D91', lineHeight: 1.1 }}>GovRelief</div>
+              <div style={{ fontSize: '9px', fontWeight: '700', color: '#64748B', letterSpacing: '0.06em' }}>ACCIDENT CLAIM PORTAL</div>
+            </div>
+          </Link>
+          <Link to="/" style={{ fontSize: '13px', fontWeight: '600', color: '#64748B', textDecoration: 'none' }}>← Back to Home</Link>
+        </header>
         <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
           {children}
         </main>
@@ -90,7 +97,7 @@ const PublicLayout = ({ children }) => {
         boxShadow: scrolled ? '0 2px 12px rgba(0,0,0,0.08)' : '0 1px 3px rgba(0,0,0,0.04)',
         transition: 'box-shadow 0.2s ease'
       }}>
-        <div style={{ width: '100%', padding: '0 1.5rem', display: 'flex', alignItems: 'center', height: '64px', gap: '24px' }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', padding: '0 1.5rem', display: 'flex', alignItems: 'center', height: '64px', gap: '24px' }}>
           
           {/* Logo */}
           <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none', flexShrink: 0 }}>
@@ -281,9 +288,9 @@ const PublicLayout = ({ children }) => {
         {children}
       </main>
 
-      {/* Footer */}
+      {/* Footer — hidden on auth routes via isAuthPage branch above */}
       <footer style={{ background: '#0F172A', color: '#94A3B8', paddingTop: '60px', paddingBottom: '40px' }}>
-        <div style={{ width: '100%', padding: '0 1.5rem' }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', padding: '0 1.5rem' }}>
           
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '40px', marginBottom: '40px' }}>
             

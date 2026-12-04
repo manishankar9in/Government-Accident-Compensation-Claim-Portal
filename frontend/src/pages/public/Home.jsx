@@ -9,6 +9,7 @@ import {
 import { schemeService } from '../../services/schemeService';
 import { claimService } from '../../services/claimService';
 import useAuth from '../../hooks/useAuth';
+import { getSchemePosterUrl, getSchemeAmount, getSchemeTitle, getSchemeEligibility } from '../../utils/schemeMedia';
 
 // ── Default Schemes fallback - Comprehensive state coverage ───────────────────────────────────────────────────
 const defaultSchemes = [
@@ -306,7 +307,7 @@ const Home = () => {
           {/* Subtle grid lines background */}
           <div style={{ position: 'absolute', inset: 0, opacity: 0.05, backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)', backgroundSize: '40px 40px', pointerEvents: 'none' }} />
           
-          <div style={{ width: '100%', padding: '0 2rem', textAlign: 'center' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem', textAlign: 'center' }}>
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -355,34 +356,101 @@ const Home = () => {
           </div>
         </section>
 
-        {/* ── VIEW ALL SCHEMES BUTTON ─────────────────────────────── */}
-        <section style={{ padding: '60px 0', borderBottom: '1px solid #1E293B' }}>
-          <div style={{ width: '100%', padding: '0 2rem', textAlign: 'center' }}>
-            
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '32px' }}>
-              <div style={{ fontSize: '11px', fontWeight: '700', color: '#3b82f6', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Government Scheme Database</div>
-              <h2 style={{ fontSize: '28px', fontWeight: '800', color: 'white', letterSpacing: '-0.02em' }}>Browse Compensation Schemes</h2>
-              <p style={{ fontSize: '14px', color: '#94a3b8', maxWidth: '580px', margin: '0 auto' }}>
-                View all available government ex-gratia compensation schemes, eligibility criteria, and authorized amounts.
-              </p>
+        {/* ── FEATURED SCHEMES ─────────────────────────────────────── */}
+        <section style={{ padding: '72px 0', borderBottom: '1px solid #1E293B' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px', marginBottom: '36px' }}>
+              <div>
+                <div style={{ fontSize: '11px', fontWeight: '700', color: '#3b82f6', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '8px' }}>Government Scheme Database</div>
+                <h2 style={{ fontSize: '28px', fontWeight: '800', color: 'white', letterSpacing: '-0.02em' }}>Featured Compensation Schemes</h2>
+                <p style={{ fontSize: '14px', color: '#94a3b8', maxWidth: '560px', marginTop: '8px', lineHeight: 1.6 }}>
+                  Browse active ex-gratia schemes with authorized amounts, eligibility, and official posters.
+                </p>
+              </div>
+              <Link
+                to="/schemes"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 24px', background: '#1E293B', border: '1px solid #334155', color: '#E2E8F0', borderRadius: '10px', fontSize: '13px', fontWeight: '700', textDecoration: 'none', boxShadow: '0 4px 14px rgba(0,0,0,0.2)' }}
+              >
+                View All Schemes <ArrowRight size={14} />
+              </Link>
             </div>
 
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
+              {(displaySchemes.slice(0, 6)).map((scheme) => {
+                const poster = getSchemePosterUrl(scheme);
+                const title = getSchemeTitle(scheme);
+                const amount = getSchemeAmount(scheme);
+                const eligibility = getSchemeEligibility(scheme);
+
+                return (
+                  <motion.div
+                    key={scheme._id}
+                    whileHover={{ y: -4 }}
+                    style={{
+                      background: '#0F172A',
+                      border: '1px solid #1E293B',
+                      borderRadius: '16px',
+                      overflow: 'hidden',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      boxShadow: '0 8px 24px rgba(0,0,0,0.25)'
+                    }}
+                  >
+                    <div style={{ height: '160px', position: 'relative', background: 'linear-gradient(135deg, #1E293B, #0F172A)' }}>
+                      {poster ? (
+                        <img src={poster} alt={title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => { e.target.style.display = 'none'; }} />
+                      ) : (
+                        <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#475569', fontSize: '13px', fontWeight: '600' }}>Scheme Poster</div>
+                      )}
+                      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 50%, rgba(9,13,22,0.85) 100%)' }} />
+                      <span style={{ position: 'absolute', top: '10px', right: '10px', background: 'rgba(15,23,42,0.85)', padding: '4px 10px', borderRadius: '6px', fontSize: '10px', fontWeight: '700', color: '#94a3b8' }}>{scheme.state}</span>
+                    </div>
+
+                    <div style={{ padding: '20px', flex: 1, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                      <span style={{ fontSize: '10px', fontWeight: '700', color: '#60a5fa', letterSpacing: '0.05em', textTransform: 'uppercase' }}>{scheme.accidentType || 'General'}</span>
+                      <h3 style={{ fontSize: '15px', fontWeight: '800', color: 'white', lineHeight: 1.4 }}>{title}</h3>
+                      <p style={{ fontSize: '12px', color: '#94a3b8', lineHeight: 1.6, flex: 1 }}>{scheme.description}</p>
+                      {eligibility && (
+                        <p style={{ fontSize: '11px', color: '#64748B', borderTop: '1px solid #1E293B', paddingTop: '10px' }}>
+                          <strong style={{ color: '#94a3b8' }}>Eligibility:</strong> {eligibility}
+                        </p>
+                      )}
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '12px', borderTop: '1px solid #1E293B' }}>
+                        <div>
+                          <span style={{ display: 'block', fontSize: '10px', color: '#64748B', fontWeight: '600' }}>PAYOUT</span>
+                          <span style={{ fontSize: '18px', fontWeight: '900', color: '#10b981' }}>₹{amount.toLocaleString('en-IN')}</span>
+                        </div>
+                        <Link
+                          to={isLoggedIn ? `/citizen/submit-claim?schemeId=${scheme._id}` : '/login'}
+                          style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '8px 16px', background: '#1A73E8', color: 'white', borderRadius: '8px', fontSize: '12px', fontWeight: '700', textDecoration: 'none', boxShadow: '0 4px 12px rgba(26,115,232,0.35)' }}
+                        >
+                          Apply <ChevronRight size={14} />
+                        </Link>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ── VIEW ALL SCHEMES CTA ─────────────────────────────────── */}
+        <section style={{ padding: '48px 0', borderBottom: '1px solid #1E293B' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem', textAlign: 'center' }}>
             <Link
               to="/schemes"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '16px 40px', background: 'linear-gradient(135deg, #1A73E8, #0B3D91)', color: 'white', borderRadius: '12px', fontSize: '16px', fontWeight: '700', textDecoration: 'none', transition: 'all 0.3s', boxShadow: '0 4px 14px rgba(26,115,232,0.3)' }}
-              onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
-              onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '16px 40px', background: 'linear-gradient(135deg, #1A73E8, #0B3D91)', color: 'white', borderRadius: '12px', fontSize: '16px', fontWeight: '700', textDecoration: 'none', boxShadow: '0 8px 24px rgba(26,115,232,0.35)' }}
             >
               <BookOpen size={20} />
-              View All Schemes <ArrowRight size={20} />
+              Browse All {displaySchemes.length} Schemes <ArrowRight size={20} />
             </Link>
-
           </div>
         </section>
 
         {/* ── HOW IT WORKS SECTION ────────────────────────────────── */}
         <section style={{ padding: '80px 0', borderBottom: '1px solid #1E293B' }}>
-          <div style={{ width: '100%', padding: '0 2rem' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem' }}>
             
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '50px', textAlign: 'center' }}>
               <div style={{ fontSize: '11px', fontWeight: '700', color: '#3b82f6', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Department Workflow</div>

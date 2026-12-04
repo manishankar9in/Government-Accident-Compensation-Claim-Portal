@@ -692,54 +692,176 @@ const SubmitClaim = () => {
           {/* Step 4: Bank Details */}
           {step === 4 && (
             <motion.div key="step4" initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }}
-              style={{ background: 'white', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '32px', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', display: 'flex', flexDirection: 'column', gap: '24px' }}
+              style={{ 
+                background: 'white', 
+                border: `1px solid ${colors.neutral[200]}`, 
+                borderRadius: borderRadius.xl, 
+                padding: spacing[8], 
+                boxShadow: shadows.sm, 
+                display: 'flex', 
+                flexDirection: 'column', 
+                gap: spacing[6] 
+              }}
             >
-              <h3 style={{ fontSize: '15px', fontWeight: '800', color: '#0F172A', borderBottom: '1px solid #F1F3F4', paddingBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Landmark size={16} color="#16A34A" /> Nominee Bank Account
+              <h3 style={{ 
+                fontSize: typography.fontSize.lg, 
+                fontWeight: typography.fontWeight.extrabold, 
+                color: colors.neutral[900], 
+                borderBottom: `1px solid ${colors.neutral[100]}`, 
+                paddingBottom: spacing[3], 
+                display: 'flex', 
+                alignItems: 'center', 
+                gap: spacing[2] 
+              }}>
+                <Landmark size={16} color={colors.success[600]} /> Nominee Bank Account
               </h3>
               
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: spacing[5] }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', fontWeight: '700', color: '#374151', marginBottom: '6px', letterSpacing: '0.04em' }}>NOMINEE ACCOUNT HOLDER *</label>
+                  <label style={{ 
+                    display: 'block', 
+                    fontSize: typography.fontSize.xs, 
+                    fontWeight: typography.fontWeight.bold, 
+                    color: colors.neutral[700], 
+                    marginBottom: spacing[1], 
+                    letterSpacing: '0.04em' 
+                  }}>NOMINEE ACCOUNT HOLDER *</label>
                   <input
                     placeholder="As in bank passbook"
                     value={formData.nomineeName}
                     onChange={e => handleTextChange('nomineeName', e.target.value)}
                     required
-                    style={{ width: '100%', padding: '12px 14px', border: '1px solid #E2E8F0', borderRadius: '8px', fontSize: '13px', color: '#0F172A', outline: 'none', fontFamily: 'inherit', boxSizing: 'border-box' }}
+                    style={{ 
+                      width: '100%', 
+                      padding: `${spacing[3]} ${spacing[3]}`, 
+                      border: `1px solid ${colors.neutral[200]}`, 
+                      borderRadius: borderRadius.lg, 
+                      fontSize: typography.fontSize.sm, 
+                      color: colors.neutral[900], 
+                      outline: 'none', 
+                      fontFamily: 'inherit', 
+                      boxSizing: 'border-box',
+                      transition: `border-color ${transitions.fast}, box-shadow ${transitions.fast}`
+                    }}
+                    onFocus={e => {
+                      e.target.style.borderColor = colors.primary[500];
+                      e.target.style.boxShadow = `0 0 0 3px ${colors.primary[500]}20`;
+                    }}
+                    onBlur={e => {
+                      e.target.style.borderColor = colors.neutral[200];
+                      e.target.style.boxShadow = 'none';
+                    }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', fontWeight: '700', color: '#374151', marginBottom: '6px', letterSpacing: '0.04em' }}>NOMINEE BANK NAME *</label>
+                  <label style={{ 
+                    display: 'block', 
+                    fontSize: typography.fontSize.xs, 
+                    fontWeight: typography.fontWeight.bold, 
+                    color: colors.neutral[700], 
+                    marginBottom: spacing[1], 
+                    letterSpacing: '0.04em' 
+                  }}>NOMINEE BANK NAME *</label>
                   <input
                     placeholder="e.g. State Bank of India"
                     value={formData.bankName}
                     onChange={e => handleTextChange('bankName', e.target.value)}
                     required
-                    style={{ width: '100%', padding: '12px 14px', border: '1px solid #E2E8F0', borderRadius: '8px', fontSize: '13px', color: '#0F172A', outline: 'none', fontFamily: 'inherit', boxSizing: 'border-box' }}
+                    style={{ 
+                      width: '100%', 
+                      padding: `${spacing[3]} ${spacing[3]}`, 
+                      border: `1px solid ${colors.neutral[200]}`, 
+                      borderRadius: borderRadius.lg, 
+                      fontSize: typography.fontSize.sm, 
+                      color: colors.neutral[900], 
+                      outline: 'none', 
+                      fontFamily: 'inherit', 
+                      boxSizing: 'border-box',
+                      transition: `border-color ${transitions.fast}, box-shadow ${transitions.fast}`
+                    }}
+                    onFocus={e => {
+                      e.target.style.borderColor = colors.primary[500];
+                      e.target.style.boxShadow = `0 0 0 3px ${colors.primary[500]}20`;
+                    }}
+                    onBlur={e => {
+                      e.target.style.borderColor = colors.neutral[200];
+                      e.target.style.boxShadow = 'none';
+                    }}
                   />
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: spacing[5] }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', fontWeight: '700', color: '#374151', marginBottom: '6px', letterSpacing: '0.04em' }}>BANK ACCOUNT NUMBER *</label>
+                  <label style={{ 
+                    display: 'block', 
+                    fontSize: typography.fontSize.xs, 
+                    fontWeight: typography.fontWeight.bold, 
+                    color: colors.neutral[700], 
+                    marginBottom: spacing[1], 
+                    letterSpacing: '0.04em' 
+                  }}>BANK ACCOUNT NUMBER *</label>
                   <input
                     placeholder="Enter full account number"
                     value={formData.accountNumber}
                     onChange={e => handleTextChange('accountNumber', e.target.value)}
                     required
-                    style={{ width: '100%', padding: '12px 14px', border: '1px solid #E2E8F0', borderRadius: '8px', fontSize: '13px', color: '#0F172A', outline: 'none', fontFamily: 'inherit', boxSizing: 'border-box' }}
+                    style={{ 
+                      width: '100%', 
+                      padding: `${spacing[3]} ${spacing[3]}`, 
+                      border: `1px solid ${colors.neutral[200]}`, 
+                      borderRadius: borderRadius.lg, 
+                      fontSize: typography.fontSize.sm, 
+                      color: colors.neutral[900], 
+                      outline: 'none', 
+                      fontFamily: 'inherit', 
+                      boxSizing: 'border-box',
+                      transition: `border-color ${transitions.fast}, box-shadow ${transitions.fast}`
+                    }}
+                    onFocus={e => {
+                      e.target.style.borderColor = colors.primary[500];
+                      e.target.style.boxShadow = `0 0 0 3px ${colors.primary[500]}20`;
+                    }}
+                    onBlur={e => {
+                      e.target.style.borderColor = colors.neutral[200];
+                      e.target.style.boxShadow = 'none';
+                    }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', fontWeight: '700', color: '#374151', marginBottom: '6px', letterSpacing: '0.04em' }}>IFSC CODE *</label>
+                  <label style={{ 
+                    display: 'block', 
+                    fontSize: typography.fontSize.xs, 
+                    fontWeight: typography.fontWeight.bold, 
+                    color: colors.neutral[700], 
+                    marginBottom: spacing[1], 
+                    letterSpacing: '0.04em' 
+                  }}>IFSC CODE *</label>
                   <input
                     placeholder="e.g. SBIN0012345"
                     value={formData.ifscCode}
                     onChange={e => handleTextChange('ifscCode', e.target.value)}
                     required
-                    style={{ width: '100%', padding: '12px 14px', border: '1px solid #E2E8F0', borderRadius: '8px', fontSize: '13px', color: '#0F172A', outline: 'none', fontFamily: 'inherit', boxSizing: 'border-box' }}
+                    style={{ 
+                      width: '100%', 
+                      padding: `${spacing[3]} ${spacing[3]}`, 
+                      border: `1px solid ${colors.neutral[200]}`, 
+                      borderRadius: borderRadius.lg, 
+                      fontSize: typography.fontSize.sm, 
+                      color: colors.neutral[900], 
+                      outline: 'none', 
+                      fontFamily: 'inherit', 
+                      boxSizing: 'border-box',
+                      transition: `border-color ${transitions.fast}, box-shadow ${transitions.fast}`
+                    }}
+                    onFocus={e => {
+                      e.target.style.borderColor = colors.primary[500];
+                      e.target.style.boxShadow = `0 0 0 3px ${colors.primary[500]}20`;
+                    }}
+                    onBlur={e => {
+                      e.target.style.borderColor = colors.neutral[200];
+                      e.target.style.boxShadow = 'none';
+                    }}
                   />
                 </div>
               </div>
@@ -749,23 +871,49 @@ const SubmitClaim = () => {
           {/* Step 5: Document Vault */}
           {step === 5 && (
             <motion.div key="step5" initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }}
-              style={{ background: 'white', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '32px', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', display: 'flex', flexDirection: 'column', gap: '24px' }}
+              style={{ 
+                background: 'white', 
+                border: `1px solid ${colors.neutral[200]}`, 
+                borderRadius: borderRadius.xl, 
+                padding: spacing[8], 
+                boxShadow: shadows.sm, 
+                display: 'flex', 
+                flexDirection: 'column', 
+                gap: spacing[6] 
+              }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid #F1F3F4', paddingBottom: '12px' }}>
-                <Upload size={18} color="#16A34A" />
+              <div style={{ 
+                display: 'flex', 
+                alignItems: 'center', 
+                gap: spacing[2], 
+                borderBottom: `1px solid ${colors.neutral[100]}`, 
+                paddingBottom: spacing[3] 
+              }}>
+                <Upload size={18} color={colors.success[600]} />
                 <div>
-                  <h3 style={{ fontSize: '15px', fontWeight: '800', color: '#0F172A' }}>Upload Claim Dossier Files</h3>
-                  <p style={{ fontSize: '11px', color: '#6B7280', marginTop: '2px' }}>Select documents to upload (max 5MB per file)</p>
+                  <h3 style={{ 
+                    fontSize: typography.fontSize.lg, 
+                    fontWeight: typography.fontWeight.extrabold, 
+                    color: colors.neutral[900] 
+                  }}>Upload Claim Dossier Files</h3>
+                  <p style={{ 
+                    fontSize: typography.fontSize.xs, 
+                    color: colors.neutral[600], 
+                    marginTop: spacing[0] 
+                  }}>Select documents to upload (max 5MB per file)</p>
                 </div>
               </div>
 
               {error && (
-                <div style={{ padding: '12px 16px', background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '8px', fontSize: '12px', color: '#DC2626', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <AlertCircle size={15} /> <span>{error}</span>
-                </div>
+                <ErrorState 
+                  type="error"
+                  title="Upload Error"
+                  message={error}
+                  onRetry={() => setError('')}
+                />
               )}
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: spacing[5] }}>
                 {[
                   { field: "deathCertificate", label: "Death Certificate (Mandatory)", required: true },
                   { field: "firCopy", label: "Police FIR Copy (Mandatory)", required: true },
@@ -773,21 +921,57 @@ const SubmitClaim = () => {
                   { field: "accidentImage", label: "Accident Spot Photo (Optional)", required: false },
                   { field: "vehicleImage", label: "Vehicle Damaged Photo (Optional)", required: false }
                 ].map(doc => (
-                  <div key={doc.field} style={{ padding: '20px', border: '1px dashed #D1D5DB', borderRadius: '12px', background: '#F8FAFC', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                    <label style={{ fontSize: '11px', fontWeight: '700', color: '#374151', textTransform: 'uppercase' }}>
-                      {doc.label} {doc.required && <span style={{ color: '#DC2626' }}>*</span>}
+                  <div key={doc.field} style={{ 
+                    padding: spacing[5], 
+                    border: `1px dashed ${colors.neutral[300]}`, 
+                    borderRadius: borderRadius.xl, 
+                    background: colors.neutral[50], 
+                    display: 'flex', 
+                    flexDirection: 'column', 
+                    gap: spacing[3] 
+                  }}>
+                    <label style={{ 
+                      fontSize: typography.fontSize.xs, 
+                      fontWeight: typography.fontWeight.bold, 
+                      color: colors.neutral[700], 
+                      textTransform: 'uppercase' 
+                    }}>
+                      {doc.label} {doc.required && <span style={{ color: colors.error[600] }}>*</span>}
                     </label>
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', padding: '16px 0', border: '1px solid #E2E8F0', borderRadius: '8px', background: 'white' }}>
-                      <Upload size={20} color="#9CA3AF" />
+                    <div style={{ 
+                      display: 'flex', 
+                      flexDirection: 'column', 
+                      alignItems: 'center', 
+                      gap: spacing[2], 
+                      padding: `${spacing[4]} 0`, 
+                      border: `1px solid ${colors.neutral[200]}`, 
+                      borderRadius: borderRadius.lg, 
+                      background: 'white' 
+                    }}>
+                      <Upload size={20} color={colors.neutral[400]} />
                       <input 
                         type="file" 
                         accept="application/pdf,image/png,image/jpeg,image/jpg"
                         onChange={(e) => handleFileChange(doc.field, e.target.files[0])}
                         required={doc.required && !files[doc.field]}
-                        style={{ fontSize: '11px', fontWeight: '600', color: '#6B7280', maxWidth: '200px' }}
+                        style={{ 
+                          fontSize: typography.fontSize.xs, 
+                          fontWeight: typography.fontWeight.semibold, 
+                          color: colors.neutral[600], 
+                          maxWidth: '200px' 
+                        }}
                       />
                       {files[doc.field] && (
-                        <div style={{ fontSize: '11px', fontWeight: '700', color: '#16A34A', background: '#E6F4EA', padding: '2px 10px', borderRadius: '100px', border: '1px solid #BBF7D0', marginTop: '4px' }}>
+                        <div style={{ 
+                          fontSize: typography.fontSize.xs, 
+                          fontWeight: typography.fontWeight.bold, 
+                          color: colors.success[700], 
+                          background: colors.success[100], 
+                          padding: `${spacing[0]} ${spacing[2]}`, 
+                          borderRadius: borderRadius.full, 
+                          border: `1px solid ${colors.success[300]}`, 
+                          marginTop: spacing[1] 
+                        }}>
                           Loaded: {files[doc.field].name.slice(0, 16)}...
                         </div>
                       )}
@@ -801,10 +985,38 @@ const SubmitClaim = () => {
         </AnimatePresence>
 
         {/* Footer Navigation buttons */}
-        <div style={{ background: 'white', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '20px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
+        <div style={{ 
+          background: 'white', 
+          border: `1px solid ${colors.neutral[200]}`, 
+          borderRadius: borderRadius.xl, 
+          padding: `${spacing[5]} ${spacing[6]}`, 
+          display: 'flex', 
+          alignItems: 'center', 
+          justifyContent: 'space-between', 
+          boxShadow: shadows.sm 
+        }}>
           {step > 1 ? (
             <button type="button" onClick={prevStep}
-              style={{ padding: '10px 24px', border: '1px solid #D1D5DB', background: 'white', color: '#374151', borderRadius: '8px', fontSize: '13px', fontWeight: '700', cursor: 'pointer' }}
+              style={{ 
+                padding: `${spacing[2]} ${spacing[6]}`, 
+                border: `1px solid ${colors.neutral[300]}`, 
+                background: 'white', 
+                color: colors.neutral[700], 
+                borderRadius: borderRadius.lg, 
+                fontSize: typography.fontSize.sm, 
+                fontWeight: typography.fontWeight.bold, 
+                cursor: 'pointer',
+                transition: `all ${transitions.base}`,
+                fontFamily: 'inherit'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = colors.neutral[50];
+                e.currentTarget.style.borderColor = colors.neutral[400];
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'white';
+                e.currentTarget.style.borderColor = colors.neutral[300];
+              }}
             >
               Back
             </button>
@@ -814,13 +1026,64 @@ const SubmitClaim = () => {
 
           {step < 5 ? (
             <button type="submit"
-              style={{ padding: '10px 24px', background: '#0B3D91', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: '700', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+              style={{ 
+                padding: `${spacing[2]} ${spacing[6]}`, 
+                background: colors.primary[700], 
+                color: 'white', 
+                border: 'none', 
+                borderRadius: borderRadius.lg, 
+                fontSize: typography.fontSize.sm, 
+                fontWeight: typography.fontWeight.bold, 
+                cursor: 'pointer', 
+                display: 'flex', 
+                alignItems: 'center', 
+                gap: spacing[1],
+                transition: `all ${transitions.base}`,
+                boxShadow: shadows.md,
+                fontFamily: 'inherit'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'scale(1.02)';
+                e.currentTarget.style.boxShadow = shadows.lg;
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'scale(1)';
+                e.currentTarget.style.boxShadow = shadows.md;
+              }}
             >
               Next Step <ChevronRight size={14} />
             </button>
           ) : (
             <button type="submit" disabled={loading}
-              style={{ padding: '12px 32px', background: '#16A34A', color: 'white', border: 'none', borderRadius: '8px', fontSize: '14px', fontWeight: '800', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', opacity: loading ? 0.6 : 1 }}
+              style={{ 
+                padding: `${spacing[3]} ${spacing[8]}`, 
+                background: colors.success[600], 
+                color: 'white', 
+                border: 'none', 
+                borderRadius: borderRadius.lg, 
+                fontSize: typography.fontSize.base, 
+                fontWeight: typography.fontWeight.extrabold, 
+                cursor: loading ? 'not-allowed' : 'pointer', 
+                display: 'flex', 
+                alignItems: 'center', 
+                gap: spacing[2], 
+                opacity: loading ? 0.6 : 1,
+                transition: `all ${transitions.base}`,
+                boxShadow: loading ? 'none' : shadows.lg,
+                fontFamily: 'inherit'
+              }}
+              onMouseEnter={(e) => {
+                if (!loading) {
+                  e.currentTarget.style.transform = 'scale(1.02)';
+                  e.currentTarget.style.boxShadow = shadows.xl;
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (!loading) {
+                  e.currentTarget.style.transform = 'scale(1)';
+                  e.currentTarget.style.boxShadow = shadows.lg;
+                }
+              }}
             >
               {loading ? 'Submitting claim dossier...' : 'Submit Claim Dossier'}
             </button>

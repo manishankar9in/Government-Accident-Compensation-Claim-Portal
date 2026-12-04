@@ -86,7 +86,7 @@ const CitizenLogin = () => {
   const current = CAROUSEL_IMAGES[carouselIndex];
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', fontFamily: "'Inter', sans-serif" }}>
+    <div style={{ flex: 1, display: 'flex', fontFamily: "'Inter', sans-serif" }}>
       
       {/* Left Panel — Image Carousel */}
       <div style={{ flex: '1', position: 'relative', overflow: 'hidden', display: 'none' }} className="login-left-panel">

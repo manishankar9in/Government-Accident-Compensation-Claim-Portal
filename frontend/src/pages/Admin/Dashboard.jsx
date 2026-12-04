@@ -119,27 +119,46 @@ const AdminDashboard = () => {
     { 
       header: 'Claim ID', 
       accessor: '_id',
-      cell: (row) => <span style={{ fontFamily: 'monospace', fontWeight: '700', color: '#0B3D91' }}>#{row._id.slice(-8).toUpperCase()}</span>
+      cell: (row) => <span style={{ 
+        fontFamily: 'monospace', 
+        fontWeight: '700', 
+        color: '#1D4ED8' 
+      }}>#{row._id.slice(-8).toUpperCase()}</span>
     },
     { 
       header: 'Claimant Info', 
       accessor: 'claimantName',
       cell: (row) => (
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <span style={{ fontSize: '13px', fontWeight: '700', color: '#0F172A' }}>{row.claimantName}</span>
-          <span style={{ fontSize: '11px', color: '#6B7280' }}>{row.phone}</span>
+          <span style={{ 
+            fontSize: '14px', 
+            fontWeight: '700', 
+            color: '#111827' 
+          }}>{row.claimantName}</span>
+          <span style={{ 
+            fontSize: '12px', 
+            color: '#4B5563' 
+          }}>{row.phone}</span>
         </div>
       )
     },
     { 
       header: 'Accident Category', 
       accessor: 'accidentType',
-      cell: (row) => <span style={{ fontSize: '12px', fontWeight: '600', color: '#374151' }}>{row.accidentType}</span>
+      cell: (row) => <span style={{ 
+        fontSize: '12px', 
+        fontWeight: '600', 
+        color: '#1F2937' 
+      }}>{row.accidentType}</span>
     },
     { 
       header: 'Jurisdiction', 
       accessor: 'district',
-      cell: (row) => <span style={{ fontSize: '12px', fontWeight: '600', color: '#4B5563' }}>{row.district || "Central"}, {row.state}</span>
+      cell: (row) => <span style={{ 
+        fontSize: '12px', 
+        fontWeight: '600', 
+        color: '#374151' 
+      }}>{row.district || "Central"}, {row.state}</span>
     },
     { 
       header: 'Status', 
@@ -153,7 +172,29 @@ const AdminDashboard = () => {
       cell: (row) => (
         <button 
           onClick={() => setActiveDossier(row)}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '6px 12px', background: '#F0F4FF', border: '1px solid #BFDBFE', borderRadius: '6px', fontSize: '12px', fontWeight: '700', color: '#0B3D91', cursor: 'pointer' }}
+          style={{ 
+            display: 'inline-flex', 
+            alignItems: 'center', 
+            gap: '4px', 
+            padding: '4px 12px', 
+            background: '#DBEAFE', 
+            border: '1px solid #93C5FD', 
+            borderRadius: '12px', 
+            fontSize: '12px', 
+            fontWeight: '700', 
+            color: '#1D4ED8', 
+            cursor: 'pointer',
+            transition: 'all 0.2s',
+            fontFamily: 'inherit'
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background = '#BFDBFE';
+            e.currentTarget.style.transform = 'scale(1.02)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background = '#DBEAFE';
+            e.currentTarget.style.transform = 'scale(1)';
+          }}
         >
           Review <ChevronRight size={14} />
         </button>
@@ -166,10 +207,18 @@ const AdminDashboard = () => {
       
       {/* Page Heading */}
       <div>
-        <h2 style={{ fontSize: '20px', fontWeight: '800', color: '#0F172A' }}>
+        <h2 style={{ 
+          fontSize: '20px', 
+          fontWeight: '800', 
+          color: '#111827' 
+        }}>
           {profile?.role === 'officer' ? `${profile.state} Officer Dashboard` : 'National Admin Dashboard'}
         </h2>
-        <p style={{ fontSize: '12px', color: '#64748B', marginTop: '4px' }}>
+        <p style={{ 
+          fontSize: '12px', 
+          color: '#4B5563', 
+          marginTop: '4px' 
+        }}>
           Manage ex-gratia compensation claims and user registries for {profile?.role === 'officer' ? profile.state : 'all states'}.
         </p>
       </div>
@@ -177,20 +226,51 @@ const AdminDashboard = () => {
       {/* Stats Matrix (Total Claims, Pending, Active Schemes, Registered Users) */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
         {[
-          { title: 'Total Claims (Clients)', value: totalClaims, icon: FileText, color: '#1A73E8', bg: '#EFF6FF' },
-          { title: 'Pending Audit Review', value: pendingClaims, icon: Clock, color: '#EA580C', bg: '#FFF7ED' },
-          { title: 'Registered Citizens (Users)', value: counts.users, icon: Users, color: '#7C3AED', bg: '#F5F3FF' },
-          { title: 'Active Schemes Available', value: counts.schemes, icon: Briefcase, color: '#16A34A', bg: '#F0FDF4' }
+          { title: 'Total Claims (Clients)', value: totalClaims, icon: FileText, color: '#2563EB', bg: '#DBEAFE' },
+          { title: 'Pending Audit Review', value: pendingClaims, icon: Clock, color: '#EA580C', bg: '#FFEDD5' },
+          { title: 'Registered Citizens (Users)', value: counts.users, icon: Users, color: '#7C3AED', bg: '#EDE9FE' },
+          { title: 'Active Schemes Available', value: counts.schemes, icon: Briefcase, color: '#16A34A', bg: '#DCFCE7' }
         ].map((stat, i) => {
           const Icon = stat.icon;
           return (
-            <div key={i} style={{ background: 'white', border: '1px solid #E2E8F0', padding: '18px 20px', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '14px', boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: stat.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <div key={i} style={{ 
+              background: 'white', 
+              border: '1px solid #E5E7EB', 
+              padding: '16px 20px', 
+              borderRadius: '16px', 
+              display: 'flex', 
+              alignItems: 'center', 
+              gap: '12px', 
+              boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)' 
+            }}>
+              <div style={{ 
+                width: '40px', 
+                height: '40px', 
+                borderRadius: '12px', 
+                background: stat.bg, 
+                display: 'flex', 
+                alignItems: 'center', 
+                justifyContent: 'center', 
+                flexShrink: 0 
+              }}>
                 <Icon size={20} color={stat.color} />
               </div>
               <div>
-                <span style={{ fontSize: '11px', color: '#9CA3AF', fontWeight: '700', textTransform: 'uppercase', display: 'block', letterSpacing: '0.04em' }}>{stat.title}</span>
-                <span style={{ fontSize: '22px', fontWeight: '800', color: '#0F172A', marginTop: '2px', display: 'block' }}>{stat.value}</span>
+                <span style={{ 
+                  fontSize: '12px', 
+                  color: '#6B7280', 
+                  fontWeight: '700', 
+                  textTransform: 'uppercase', 
+                  display: 'block', 
+                  letterSpacing: '0.04em' 
+                }}>{stat.title}</span>
+                <span style={{ 
+                  fontSize: '24px', 
+                  fontWeight: '800', 
+                  color: '#111827', 
+                  marginTop: '0', 
+                  display: 'block' 
+                }}>{stat.value}</span>
               </div>
             </div>
           );
@@ -198,17 +278,54 @@ const AdminDashboard = () => {
       </div>
 
       {/* Claims Ledger (Simplified without Graph) */}
-      <div style={{ background: 'white', border: '1px solid #E2E8F0', padding: '24px', borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+      <div style={{ 
+        background: 'white', 
+        border: '1px solid #E5E7EB', 
+        padding: '24px', 
+        borderRadius: '16px', 
+        boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)', 
+        display: 'flex', 
+        flexDirection: 'column', 
+        gap: '20px' 
+      }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
           <div>
-            <h3 style={{ fontSize: '14px', fontWeight: '800', color: '#0F172A' }}>Recent Claims Ledger</h3>
-            <p style={{ fontSize: '11px', color: '#6B7280', marginTop: '2px' }}>Latest ex-gratia compensation submissions awaiting audit</p>
+            <h3 style={{ 
+              fontSize: '16px', 
+              fontWeight: '800', 
+              color: '#111827' 
+            }}>Recent Claims Ledger</h3>
+            <p style={{ 
+              fontSize: '12px', 
+              color: '#4B5563', 
+              marginTop: '0' 
+            }}>Latest ex-gratia compensation submissions awaiting audit</p>
           </div>
 
           <div style={{ display: 'flex', gap: '12px' }}>
-            <select value={selectedState} onChange={e => setSelectedState(e.target.value)}
+            <select 
+              value={selectedState} 
+              onChange={e => setSelectedState(e.target.value)}
               disabled={profile?.role === 'officer'}
-              style={{ padding: '8px 12px', border: '1px solid #E2E8F0', borderRadius: '8px', fontSize: '12px', color: '#0F172A', outline: 'none', background: '#F8FAFC', cursor: 'pointer' }}
+              style={{ 
+                padding: '8px 12px', 
+                border: '1px solid #E5E7EB', 
+                borderRadius: '12px', 
+                fontSize: '12px', 
+                color: '#111827', 
+                outline: 'none', 
+                background: '#F9FAFB', 
+                cursor: 'pointer',
+                transition: 'border-color 0.15s, box-shadow 0.15s'
+              }}
+              onFocus={e => {
+                e.target.style.borderColor = '#2563EB';
+                e.target.style.boxShadow = '0 0 0 3px rgba(37, 99, 235, 0.1)';
+              }}
+              onBlur={e => {
+                e.target.style.borderColor = '#E5E7EB';
+                e.target.style.boxShadow = 'none';
+              }}
             >
               {availableStates.map(state => (
                 <option key={state} value={state}>{state === 'All' ? 'All States' : state}</option>
@@ -219,12 +336,30 @@ const AdminDashboard = () => {
               placeholder="Search by name, address, or FIR..."
               value={selectedDistrict}
               onChange={e => setSelectedDistrict(e.target.value)}
-              style={{ padding: '8px 12px', border: '1px solid #E2E8F0', borderRadius: '8px', fontSize: '12px', color: '#0F172A', outline: 'none', background: '#F8FAFC', width: '240px' }}
+              style={{ 
+                padding: '8px 12px', 
+                border: '1px solid #E5E7EB', 
+                borderRadius: '12px', 
+                fontSize: '12px', 
+                color: '#111827', 
+                outline: 'none', 
+                background: '#F9FAFB', 
+                width: '240px',
+                transition: 'border-color 0.15s, box-shadow 0.15s'
+              }}
+              onFocus={e => {
+                e.target.style.borderColor = '#2563EB';
+                e.target.style.boxShadow = '0 0 0 3px rgba(37, 99, 235, 0.1)';
+              }}
+              onBlur={e => {
+                e.target.style.borderColor = '#E5E7EB';
+                e.target.style.boxShadow = 'none';
+              }}
             />
           </div>
         </div>
 
-        <div style={{ borderTop: '1px solid #F1F3F4', paddingTop: '10px' }}>
+        <div style={{ borderTop: '1px solid #F3F4F6', paddingTop: '8px' }}>
           <DataTable 
             columns={columns} 
             data={filteredClaims} 

@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { schemeService } from '../../services/schemeService';
 import useAuth from '../../hooks/useAuth';
+import { getSchemePosterUrl, getSchemeAmount, getSchemeTitle, getSchemeEligibility } from '../../utils/schemeMedia';
 
 // Default fallback schemes with money amounts - Comprehensive state coverage
 const defaultSchemes = [
@@ -303,44 +304,110 @@ const Schemes = () => {
     <div style={{ fontFamily: "'Inter', sans-serif", minHeight: '100vh', background: '#F8FAFC' }}>
 
       {/* ── Hero ─────────────────────────────────────────── */}
-      <div style={{ background: 'linear-gradient(135deg, #0B3D91 0%, #1A73E8 100%)', padding: '48px 0 40px' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '14px' }}>
-            <Link to="/" style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none', fontSize: '12px', fontWeight: '500' }}>Home</Link>
+      <div style={{ 
+        background: 'linear-gradient(135deg, #0B3D91 0%, #2563EB 100%)', 
+        padding: '48px 0 40px' 
+      }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '12px' }}>
+            <Link to="/" style={{ 
+              color: 'rgba(255,255,255,0.6)', 
+              textDecoration: 'none', 
+              fontSize: '12px', 
+              fontWeight: '500' 
+            }}>Home</Link>
             <ChevronRight size={12} color="rgba(255,255,255,0.4)" />
-            <span style={{ color: 'white', fontSize: '12px', fontWeight: '600' }}>Government Schemes</span>
+            <span style={{ 
+              color: 'white', 
+              fontSize: '12px', 
+              fontWeight: '600' 
+            }}>Government Schemes</span>
           </div>
-          <h1 style={{ fontSize: 'clamp(22px, 4vw, 32px)', fontWeight: '800', color: 'white', marginBottom: '8px', lineHeight: 1.2 }}>
+          <h1 style={{ 
+            fontSize: 'clamp(20px, 4vw, 24px)', 
+            fontWeight: '800', 
+            color: 'white', 
+            marginBottom: '8px', 
+            lineHeight: 1.2 
+          }}>
             Government Accident Compensation Schemes
           </h1>
-          <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.75)', maxWidth: '520px', lineHeight: 1.6 }}>
+          <p style={{ 
+            fontSize: '16px', 
+            color: 'rgba(255,255,255,0.75)', 
+            maxWidth: '520px', 
+            lineHeight: 1.6 
+          }}>
             Browse active ex-gratia compensation schemes. Filter by state and accident type. Select a scheme to begin application.
           </p>
         </div>
       </div>
 
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '32px 1.5rem 80px' }}>
+      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '32px 24px 80px' }}>
 
         {/* ── Filters ──────────────────────────────────────── */}
         <div style={{
-          background: 'white', border: '1px solid #E2E8F0', borderRadius: '16px',
-          padding: '18px 20px', marginBottom: '24px', boxShadow: '0 1px 3px rgba(0,0,0,0.04)'
+          background: 'white', 
+          border: '1px solid #E5E7EB', 
+          borderRadius: '16px',
+          padding: '16px 20px', 
+          marginBottom: '24px', 
+          boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)'
         }}>
           {/* Search row */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', marginBottom: '14px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', marginBottom: '12px' }}>
             <div style={{ flex: 1, minWidth: '200px', position: 'relative' }}>
               <Search size={14} color="#9CA3AF" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
               <input
                 placeholder="Search scheme name or description..."
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                style={{ width: '100%', padding: '10px 12px 10px 34px', border: '1.5px solid #E2E8F0', borderRadius: '10px', fontSize: '13px', color: '#0F172A', background: 'white', outline: 'none', fontFamily: 'inherit', boxSizing: 'border-box' }}
+                style={{ 
+                  width: '100%', 
+                  padding: '8px 12px 8px 32px', 
+                  border: '1.5px solid #E5E7EB', 
+                  borderRadius: '12px', 
+                  fontSize: '14px', 
+                  color: '#111827', 
+                  background: 'white', 
+                  outline: 'none', 
+                  fontFamily: 'inherit', 
+                  boxSizing: 'border-box',
+                  transition: 'border-color 0.15s, box-shadow 0.15s'
+                }}
+                onFocus={e => {
+                  e.target.style.borderColor = '#2563EB';
+                  e.target.style.boxShadow = '0 0 0 3px rgba(37, 99, 235, 0.1)';
+                }}
+                onBlur={e => {
+                  e.target.style.borderColor = '#E5E7EB';
+                  e.target.style.boxShadow = 'none';
+                }}
               />
             </div>
             <select
               value={selectedState}
               onChange={e => setSelectedState(e.target.value)}
-              style={{ padding: '10px 14px', border: '1.5px solid #E2E8F0', borderRadius: '10px', fontSize: '13px', color: '#0F172A', background: 'white', outline: 'none', fontFamily: 'inherit', cursor: 'pointer' }}
+              style={{ 
+                padding: '8px 12px', 
+                border: '1.5px solid #E5E7EB', 
+                borderRadius: '12px', 
+                fontSize: '14px', 
+                color: '#111827', 
+                background: 'white', 
+                outline: 'none', 
+                fontFamily: 'inherit', 
+                cursor: 'pointer',
+                transition: 'border-color 0.15s, box-shadow 0.15s'
+              }}
+              onFocus={e => {
+                e.target.style.borderColor = '#2563EB';
+                e.target.style.boxShadow = '0 0 0 3px rgba(37, 99, 235, 0.1)';
+              }}
+              onBlur={e => {
+                e.target.style.borderColor = '#E5E7EB';
+                e.target.style.boxShadow = 'none';
+              }}
             >
               {states.map(s => <option key={s} value={s}>{s === 'All' ? 'All States' : s}</option>)}
             </select>
@@ -354,12 +421,31 @@ const Schemes = () => {
               return (
                 <button key={t} onClick={() => setSelectedType(t)}
                   style={{
-                    padding: '6px 14px', borderRadius: '100px', fontSize: '12px', fontWeight: '700',
-                    cursor: 'pointer', border: `1.5px solid ${active ? cfg.color : '#E2E8F0'}`,
+                    padding: '4px 12px', 
+                    borderRadius: '9999px', 
+                    fontSize: '12px', 
+                    fontWeight: '700',
+                    cursor: 'pointer', 
+                    border: `1.5px solid ${active ? cfg.color : '#E5E7EB'}`,
                     background: active ? cfg.color : 'white',
-                    color: active ? 'white' : '#6B7280',
-                    transition: 'all 0.15s ease',
-                    display: 'flex', alignItems: 'center', gap: '5px'
+                    color: active ? 'white' : '#4B5563',
+                    transition: 'all 0.15s',
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    gap: '4px',
+                    fontFamily: 'inherit'
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!active) {
+                      e.currentTarget.style.borderColor = '#9CA3AF';
+                      e.currentTarget.style.background = '#F9FAFB';
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!active) {
+                      e.currentTarget.style.borderColor = '#E5E7EB';
+                      e.currentTarget.style.background = 'white';
+                    }
                   }}
                 >
                   {t !== 'All' && (() => { const Icon = cfg.icon; return <Icon size={11} />; })()}
@@ -372,15 +458,31 @@ const Schemes = () => {
 
         {/* Error banner */}
         {error && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '12px 18px', background: '#FFF7ED', border: '1px solid #FDBA74', borderRadius: '10px', marginBottom: '20px', fontSize: '13px', color: '#92400E', fontWeight: '600' }}>
+          <div style={{ 
+            display: 'flex', 
+            alignItems: 'center', 
+            gap: '8px', 
+            padding: '12px 16px', 
+            background: 'rgba(234, 88, 12, 0.1)', 
+            border: '1px solid #FDBA74', 
+            borderRadius: '12px', 
+            marginBottom: '20px', 
+            fontSize: '14px', 
+            color: '#C2410C', 
+            fontWeight: '600' 
+          }}>
             <AlertCircle size={15} color="#EA580C" /> {error}
           </div>
         )}
 
         {/* Count */}
-        <div style={{ marginBottom: '18px' }}>
-          <span style={{ fontSize: '13px', fontWeight: '600', color: '#6B7280' }}>
-            Showing <strong style={{ color: '#0F172A' }}>{filtered.length}</strong> of {schemes.length} schemes
+        <div style={{ marginBottom: '16px' }}>
+          <span style={{ 
+            fontSize: '14px', 
+            fontWeight: '600', 
+            color: '#4B5563' 
+          }}>
+            Showing <strong style={{ color: '#111827' }}>{filtered.length}</strong> of {schemes.length} schemes
           </span>
         </div>
 
@@ -388,14 +490,30 @@ const Schemes = () => {
         {loading ? (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '24px' }}>
             {[1, 2, 3, 4, 5, 6].map(i => (
-              <div key={i} style={{ height: '360px', borderRadius: '16px', background: 'linear-gradient(90deg, #F1F3F4 25%, #E8EAED 50%, #F1F3F4 75%)', backgroundSize: '200% 100%' }} />
+              <div key={i} style={{ 
+                height: '360px', 
+                borderRadius: '16px', 
+                background: 'linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%)', 
+                backgroundSize: '200% 100%' 
+              }} />
             ))}
           </div>
         ) : filtered.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '80px 20px', background: 'white', borderRadius: '16px', border: '1px solid #E2E8F0' }}>
-            <Briefcase size={48} color="#CBD5E1" style={{ marginBottom: '16px' }} />
-            <h3 style={{ fontSize: '17px', fontWeight: '700', color: '#475569', marginBottom: '8px' }}>No Schemes Found</h3>
-            <p style={{ fontSize: '13px', color: '#94A3B8' }}>Try adjusting your search or filter criteria</p>
+          <div style={{ 
+            textAlign: 'center', 
+            padding: '80px 20px', 
+            background: 'white', 
+            borderRadius: '16px', 
+            border: '1px solid #E5E7EB' 
+          }}>
+            <Briefcase size={48} color="#D1D5DB" style={{ marginBottom: '16px' }} />
+            <h3 style={{ 
+              fontSize: '20px', 
+              fontWeight: '700', 
+              color: '#374151', 
+              marginBottom: '8px' 
+            }}>No Schemes Found</h3>
+            <p style={{ fontSize: '14px', color: '#6B7280' }}>Try adjusting your search or filter criteria</p>
           </div>
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '24px' }}>
@@ -404,7 +522,10 @@ const Schemes = () => {
               const TypeIcon = cfg.icon;
               const typeColor = cfg.color;
               const typeBg = cfg.bg;
-              const schemeImage = scheme.posterUrl || scheme.imageUrl;
+              const schemeImage = getSchemePosterUrl(scheme);
+              const schemeTitle = getSchemeTitle(scheme);
+              const schemeAmount = getSchemeAmount(scheme);
+              const schemeEligibility = getSchemeEligibility(scheme);
 
               return (
                 <motion.div
@@ -413,97 +534,201 @@ const Schemes = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: Math.min(i * 0.04, 0.3) }}
                   style={{
-                    background: 'white', border: '1px solid #E2E8F0',
-                    borderRadius: '16px', overflow: 'hidden',
+                    background: 'white', 
+                    border: '1px solid #E5E7EB',
+                    borderRadius: '16px', 
+                    overflow: 'hidden',
                     display: 'flex', flexDirection: 'column',
-                    boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-                    transition: 'transform 0.2s ease, box-shadow 0.2s ease'
+                    boxShadow: '0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -1px rgba(0,0,0,0.04)',
+                    transition: 'transform 0.2s, box-shadow 0.2s'
                   }}
-                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 12px 30px rgba(0,0,0,0.08)'; }}
-                  onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.04)'; }}
+                  onMouseEnter={e => { 
+                    e.currentTarget.style.transform = 'translateY(-4px)'; 
+                    e.currentTarget.style.boxShadow = '0 20px 25px -5px rgba(11,61,145,0.12), 0 8px 10px -6px rgba(0,0,0,0.08)'; 
+                  }}
+                  onMouseLeave={e => { 
+                    e.currentTarget.style.transform = 'translateY(0)'; 
+                    e.currentTarget.style.boxShadow = '0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -1px rgba(0,0,0,0.04)'; 
+                  }}
                 >
                   {/* Coloured top accent */}
-                  <div style={{ height: '5px', background: `linear-gradient(90deg, ${typeColor}, ${typeColor}88)` }} />
+                  <div style={{ height: '4px', background: `linear-gradient(90deg, ${typeColor}, ${typeColor}88)` }} />
 
-                  {/* Scheme poster image - Showed by big (height 200px) */}
-                  {schemeImage && (
-                    <div style={{ width: '100%', height: '180px', overflow: 'hidden', position: 'relative', background: '#E2E8F0' }}>
+                  {/* Scheme poster */}
+                  <div style={{ 
+                    width: '100%', 
+                    height: '200px', 
+                    overflow: 'hidden', 
+                    position: 'relative', 
+                    background: `linear-gradient(135deg, ${typeBg}, #E5E7EB)` 
+                  }}>
+                    {schemeImage ? (
                       <img
                         src={schemeImage}
-                        alt={scheme.title || scheme.schemeName}
+                        alt={schemeTitle}
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                         onError={e => { e.target.style.display = 'none'; }}
                       />
-                      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.4) 100%)' }} />
+                    ) : null}
+                    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 40%, rgba(15,23,42,0.55) 100%)', pointerEvents: 'none' }} />
+                    {!schemeImage && (
+                      <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <TypeIcon size={48} color={typeColor} style={{ opacity: 0.35 }} />
+                      </div>
+                    )}
+                    <div style={{ position: 'absolute', bottom: '12px', left: '14px', right: '14px' }}>
+                      <span style={{ fontSize: '11px', fontWeight: '700', color: 'white', textShadow: '0 1px 3px rgba(0,0,0,0.5)' }}>{scheme.state || 'All States'}</span>
                     </div>
-                  )}
+                  </div>
 
                   <div style={{ padding: '20px', flex: 1, display: 'flex', flexDirection: 'column' }}>
                     {/* Type + State row */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '5px', background: typeBg, border: `1px solid ${typeColor}30`, borderRadius: '100px', padding: '3px 10px' }}>
+                    <div style={{ 
+                      display: 'flex', 
+                      alignItems: 'center', 
+                      gap: '8px', 
+                      marginBottom: '12px', 
+                      flexWrap: 'wrap' 
+                    }}>
+                      <div style={{ 
+                        display: 'flex', 
+                        alignItems: 'center', 
+                        gap: '4px', 
+                        background: typeBg, 
+                        border: `1px solid ${typeColor}30`, 
+                        borderRadius: '9999px', 
+                        padding: '0 8px' 
+                      }}>
                         <TypeIcon size={11} color={typeColor} />
-                        <span style={{ fontSize: '10.5px', fontWeight: '700', color: typeColor, letterSpacing: '0.03em' }}>
+                        <span style={{ 
+                          fontSize: '12px', 
+                          fontWeight: '700', 
+                          color: typeColor, 
+                          letterSpacing: '0.03em' 
+                        }}>
                           {scheme.accidentType || 'General'}
                         </span>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <MapPin size={10} color="#9CA3AF" />
-                        <span style={{ fontSize: '10.5px', fontWeight: '600', color: '#6B7280' }}>{scheme.state || 'All States'}</span>
+                        <span style={{ 
+                          fontSize: '12px', 
+                          fontWeight: '600', 
+                          color: '#4B5563' 
+                        }}>{scheme.state || 'All States'}</span>
                       </div>
-                      <div style={{ marginLeft: 'auto', fontSize: '10px', fontWeight: '700', color: '#16A34A', background: '#F0FDF4', padding: '2px 8px', borderRadius: '100px', border: '1px solid #BBF7D0' }}>
+                      <div style={{ 
+                        marginLeft: 'auto', 
+                        fontSize: '12px', 
+                        fontWeight: '700', 
+                        color: '#15803D', 
+                        background: '#DCFCE7', 
+                        padding: '0 8px', 
+                        borderRadius: '9999px', 
+                        border: '1px solid #86EFAC' 
+                      }}>
                         Active
                       </div>
                     </div>
 
                     {/* Title */}
-                    <h3 style={{ fontSize: '14.5px', fontWeight: '800', color: '#0F172A', marginBottom: '8px', lineHeight: 1.45 }}>
-                      {scheme.title || scheme.schemeName}
+                    <h3 style={{ 
+                      fontSize: '16px', 
+                      fontWeight: '800', 
+                      color: '#111827', 
+                      marginBottom: '8px', 
+                      lineHeight: 1.45 
+                    }}>
+                      {schemeTitle}
                     </h3>
 
                     {/* Description */}
-                    <p style={{ fontSize: '12.5px', color: '#6B7280', lineHeight: 1.65, marginBottom: '12px', flex: 1 }}>
+                    <p style={{ 
+                      fontSize: '14px', 
+                      color: '#4B5563', 
+                      lineHeight: 1.65, 
+                      marginBottom: '12px', 
+                      flex: 1 
+                    }}>
                       {scheme.description}
                     </p>
 
                     {/* Eligibility */}
-                    {(scheme.eligibilityDescription || scheme.eligibility) && (
+                    {schemeEligibility && (
                       <div style={{
-                        padding: '10px 12px', background: '#F8FAFC', borderRadius: '8px',
-                        fontSize: '11.5px', color: '#374151', lineHeight: 1.5,
-                        borderLeft: `3px solid ${typeColor}`, marginBottom: '16px'
+                        padding: '8px 12px', 
+                        background: '#F9FAFB', 
+                        borderRadius: '12px',
+                        fontSize: '14px', 
+                        color: '#1F2937', 
+                        lineHeight: 1.5,
+                        borderLeft: `3px solid ${typeColor}`, 
+                        marginBottom: '16px'
                       }}>
                         <strong>Eligibility: </strong>
-                        {scheme.eligibilityDescription || scheme.eligibility}
+                        {schemeEligibility}
                       </div>
                     )}
                   </div>
 
                   {/* Compensation Amount Row & Apply button at bottom */}
                   <div style={{
-                    padding: '14px 20px', background: '#F8FAFC', borderTop: '1px solid #E2E8F0',
-                    display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto'
+                    padding: '12px 20px', 
+                    background: '#F9FAFB', 
+                    borderTop: '1px solid #E5E7EB',
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    justifyContent: 'space-between', 
+                    marginTop: 'auto'
                   }}>
                     <div>
-                      <div style={{ fontSize: '9px', fontWeight: '700', color: '#94A3B8', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Authorized Grant</div>
-                      <div style={{ fontSize: '18px', fontWeight: '900', color: '#16A34A', display: 'flex', alignItems: 'center', gap: '2px' }}>
+                      <div style={{ 
+                        fontSize: '12px', 
+                        fontWeight: '700', 
+                        color: '#6B7280', 
+                        letterSpacing: '0.05em', 
+                        textTransform: 'uppercase' 
+                      }}>Authorized Grant</div>
+                      <div style={{ 
+                        fontSize: '20px', 
+                        fontWeight: '800', 
+                        color: '#15803D', 
+                        display: 'flex', 
+                        alignItems: 'center', 
+                        gap: '0' 
+                      }}>
                         <IndianRupee size={15} style={{ strokeWidth: 2.5 }} />
-                        {Number(scheme.amount || scheme.authorizedAmount || 0).toLocaleString('en-IN')}
+                        {schemeAmount.toLocaleString('en-IN')}
                       </div>
                     </div>
                     
                     <button
                       onClick={() => handleApply(scheme)}
                       style={{
-                        display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                        gap: '6px', padding: '9px 16px', border: 'none', cursor: 'pointer',
-                        background: typeColor, color: 'white',
-                        borderRadius: '8px', fontSize: '12.5px', fontWeight: '700',
+                        display: 'inline-flex', 
+                        alignItems: 'center', 
+                        justifyContent: 'center',
+                        gap: '4px', 
+                        padding: '8px 16px', 
+                        border: 'none', 
+                        cursor: 'pointer',
+                        background: typeColor, 
+                        color: 'white',
+                        borderRadius: '12px', 
+                        fontSize: '14px', 
+                        fontWeight: '700',
                         boxShadow: `0 4px 12px ${typeColor}30`,
-                        transition: 'opacity 0.2s ease'
+                        transition: 'all 0.2s',
+                        fontFamily: 'inherit'
                       }}
-                      onMouseEnter={e => e.currentTarget.style.opacity = 0.9}
-                      onMouseLeave={e => e.currentTarget.style.opacity = 1}
+                      onMouseEnter={e => {
+                        e.currentTarget.style.transform = 'scale(1.02)';
+                        e.currentTarget.style.opacity = 0.9;
+                      }}
+                      onMouseLeave={e => {
+                        e.currentTarget.style.transform = 'scale(1)';
+                        e.currentTarget.style.opacity = 1;
+                      }}
                     >
                       Apply Now <ArrowRight size={13} />
                     </button>
